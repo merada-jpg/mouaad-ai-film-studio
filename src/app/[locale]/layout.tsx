@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 
 const locales = ["ar", "en"] as const;
-
 type Locale = (typeof locales)[number];
 
 export const metadata: Metadata = {
@@ -24,14 +23,11 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
-
   if (!locales.includes(locale as Locale)) notFound();
 
-  const isArabic = locale === "ar";
-
   return (
-    <html lang={locale} dir={isArabic ? "rtl" : "ltr"} suppressHydrationWarning>
-      <body>{children}</body>
-    </html>
+    <div lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+      {children}
+    </div>
   );
 }
