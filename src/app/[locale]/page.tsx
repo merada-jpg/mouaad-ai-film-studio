@@ -70,7 +70,7 @@ export default function StudioHomePage() {
             <Languages size={16} />
             {t.language}
           </Link>
-          <button className="icon-button" aria-label="Settings" type="button"><Settings2 size={18} /></button>
+          <button className="icon-button" aria-label="Settings (coming soon)" type="button" disabled><Settings2 size={18} /></button>
         </div>
       </header>
 
@@ -79,7 +79,7 @@ export default function StudioHomePage() {
           <div className="eyebrow"><span className="eyebrow-line" />{t.eyebrow}</div>
           <h1>{t.title}</h1>
           <p>{t.subtitle}</p>
-          <button className="primary-button" type="button">
+          <button className="primary-button" type="button" disabled aria-disabled="true" title="Project creation is part of the next implementation step">
             <Plus size={18} />
             {t.create}
           </button>
@@ -95,9 +95,9 @@ export default function StudioHomePage() {
 
       <nav className="workspace-nav" aria-label="Workspace">
         <a className="nav-item active" href="#projects"><FolderOpen size={17} />{t.projects}</a>
-        <a className="nav-item" href="#assets"><Film size={17} />{t.assets}</a>
-        <a className="nav-item" href="#script"><WandSparkles size={17} />{t.script}</a>
-        <a className="nav-item" href="#continuity"><ShieldCheck size={17} />{t.continuity}</a>
+        <span className="nav-item" aria-disabled="true"><Film size={17} />{t.assets}</span>
+        <span className="nav-item" aria-disabled="true"><WandSparkles size={17} />{t.script}</span>
+        <span className="nav-item" aria-disabled="true"><ShieldCheck size={17} />{t.continuity}</span>
       </nav>
 
       <section className="projects-section" id="projects">
@@ -112,7 +112,7 @@ export default function StudioHomePage() {
           <div className="empty-icon"><Sparkles size={25} /></div>
           <h3>{t.emptyTitle}</h3>
           <p>{t.emptyText}</p>
-          <button className="secondary-button" type="button"><Plus size={17} />{t.newProject}</button>
+          <button className="secondary-button" type="button" disabled aria-disabled="true" title="Project creation is part of the next implementation step"><Plus size={17} />{t.newProject}</button>
         </div>
       </section>
 
