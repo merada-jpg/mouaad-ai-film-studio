@@ -79,5 +79,3 @@ CREATE TRIGGER users_set_updated_at
 
 CREATE TRIGGER projects_set_updated_at
   BEFORE UPDATE ON projects FOR EACH ROW EXECUTE FUNCTION set_updated_at();
-
-COMMIT;
