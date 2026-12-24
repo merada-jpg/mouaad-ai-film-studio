@@ -8,7 +8,6 @@ if (!connectionString && process.env.NODE_ENV !== "test") {
 
 declare global {
   // Reuse the pool during Next.js development hot reloads.
-  // eslint-disable-next-line no-var
   var __mouaadPgPool: Pool | undefined;
 }
 
