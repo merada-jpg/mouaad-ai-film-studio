@@ -1,7 +1,9 @@
+import type { QueryResultRow } from "pg";
+
 export type ProjectStatus = "draft" | "active" | "archived";
 export type AppLocale = "ar" | "en";
 
-export interface ProjectRecord {
+export interface ProjectRecord extends QueryResultRow {
   id: string;
   owner_id: string;
   name: string;
